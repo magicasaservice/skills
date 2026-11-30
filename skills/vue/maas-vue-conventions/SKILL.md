@@ -6,10 +6,10 @@ description: >
   component code. Trigger on requests to "write/edit a component", "add
   props", "set prop defaults", "create a composable", "add an event
   listener", "add a transition", or changes to any .vue file. Covers props
-  declarations, reactive state, composable anatomy, and transition
-  conventions.
+  declarations, the root's name class, reactive state, composable anatomy,
+  and transition conventions.
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
 # Magic as a Service™ Vue Conventions
@@ -30,6 +30,26 @@ components and modules (state sharing, APIs, styling contracts) see
   (`NodeProps` from `@vue-flow/core`, a shared `EdgeProps`), use it directly;
   don’t rename it to `<Filename>Props`. The naming rule applies to
   locally-defined interfaces.
+
+## The root carries the component’s name
+
+- Every component’s root element has its name in kebab-case as a static
+  class, first among its classes: `DrawerTrigger.vue` →
+  `<button class="drawer-trigger …">`. Where Nuxt prefixes a component with
+  its folders, the class is the name it is used under:
+  `drawer/Trigger.vue` → `drawer-trigger`.
+- The name stays a static `class` attribute when the other classes are
+  bound: `<button class="drawer-trigger" :class="[base, size]">`.
+- A root that is another component gets the name as a class, which lands
+  on that component’s root beside its own: `<drawer-panel
+  class="drawer-sheet">`.
+- A component with no element of its own at the root (a `<transition>`,
+  `<client-only>` or renderless provider, or a `v-for` fragment) puts the
+  name on each element it renders there.
+- The DOM then reads as the component tree in devtools, and tests and
+  stylesheets find a component by its name. The class carries no styles of
+  its own; if a Tailwind `@utility` has the same name, it holds that
+  component’s styles and nothing else’s.
 
 ## Prefer `shallowRef`
 
