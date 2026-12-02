@@ -17,6 +17,7 @@
     "./skills/vue/maas-testing",
     "./skills/nuxt/maas-nuxt-architecture",
     "./skills/payload/maas-payload",
-    "./skills/writing/maas-writing-style"
+    "./skills/writing/maas-writing-style",
+    "./skills/writing/maas-prose"
   ]
 }

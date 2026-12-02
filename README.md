@@ -81,11 +81,12 @@ no-AI-attribution Git rule at the tool level, not just by instruction:
 | `nuxt`        | `maas-nuxt-architecture`      | Feature modules, control plane, ID enums, data-attribute contracts    |
 | `payload`     | `maas-payload`                | Block+transformer contract, field library, typed frontend bridge      |
 | `writing`     | `maas-writing-style`          | Tone of voice and narrative structure for articles and blog posts     |
+| `writing`     | `maas-prose`                  | Registers of prose in rules and counts, one reference per register    |
 
 Our default stack is TypeScript, Vue, and Nuxt, and several skills assume
 it. The universal ones (`maas-conventions`, `maas-writing-style`,
-`maas-docs-style`, `maas-docs-first`, `maas-release-notes`) apply to any
-codebase.
+`maas-prose`, `maas-docs-style`, `maas-docs-first`, `maas-release-notes`)
+apply to any codebase.
 
 Skills live under `skills/<category>/<skill>/`. The plugin manifest
 ([.claude-plugin/plugin.json](.claude-plugin/plugin.json)) explicitly lists
@@ -140,7 +141,8 @@ skills/
 │   ├── payload/
 │   │   └── maas-payload/
 │   └── writing/
-│       └── maas-writing-style/
+│       ├── maas-writing-style/
+│       └── maas-prose/
 ├── template/
 │   └── SKILL.template.md          # starting point for new skills
 ├── LICENSE
